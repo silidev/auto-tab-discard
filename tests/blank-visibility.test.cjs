@@ -7,7 +7,7 @@ const vm = require('node:vm');
 // Exercise the actual extension placeholder script, not a reimplementation.
 const source = fs.readFileSync(path.join(__dirname, '../v3/worker/plugins/blank/blank.js'), 'utf8');
 
-function fixture({hidden = false, active = true, tabExists = true, getCurrentError = null} = {}) {
+function fixture({hidden = false, active = true, tabExists = true, getCurrentError = null, search = ''} = {}) {
   const listeners = new Map();
   const warnings = [];
   let closeCount = 0;
@@ -32,10 +32,11 @@ function fixture({hidden = false, active = true, tabExists = true, getCurrentErr
   };
   const window = {close() {closeCount++;}};
   vm.runInNewContext(source, {document, chrome, window,
-    location: {search: ''}, URLSearchParams, console: {warn: (...args) => warnings.push(args)}},
+    location: {search}, URLSearchParams, console: {warn: (...args) => warnings.push(args)}},
   {filename: 'blank.js'});
   return {
     get closeCount() {return closeCount;},
+    get title() {return document.title;},
     warnings,
     setHidden(value) {currentHidden = value;},
     setActive(value) {currentActive = value;},
@@ -98,4 +99,14 @@ test('tab API failure does not close the placeholder or produce an unhandled rej
   await f.emitVisibility();
   assert.equal(f.closeCount, 0);
   assert.equal(f.warnings.length, 1);
+});
+
+test('sets discarded window title with sleep emoji prefix before tab title', () => {
+  const f = fixture({search: '?title=Inbox%20-%20Mail'});
+  assert.equal(f.title, '💤 Inbox - Mail');
+});
+
+test('falls back to localized blank_header when title query param is missing or blank', () => {
+  assert.equal(fixture({search: ''}).title, 'blank_header');
+  assert.equal(fixture({search: '?title=%20%20'}).title, 'blank_header');
 });

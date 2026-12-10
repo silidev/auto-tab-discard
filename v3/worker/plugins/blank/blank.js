@@ -4,7 +4,8 @@
 });
 
 const args = new URLSearchParams(location.search);
-document.title = chrome.i18n.getMessage('blank_header') + ' ' + args.get('title');
+const tabTitle = (args.get('title') || '').trim();
+document.title = tabTitle ? `💤 ${tabTitle}` : chrome.i18n.getMessage('blank_header');
 
 const favicon = args.get('favicon');
 if (favicon) {
