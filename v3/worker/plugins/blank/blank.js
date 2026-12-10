@@ -5,7 +5,7 @@
 
 const args = new URLSearchParams(location.search);
 const tabTitle = (args.get('title') || '').trim();
-document.title = tabTitle ? `💤 ${tabTitle}` : chrome.i18n.getMessage('blank_header');
+document.title = tabTitle ? `[z] ${tabTitle}` : chrome.i18n.getMessage('blank_header');
 
 const favicon = args.get('favicon');
 if (favicon) {

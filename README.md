@@ -1,6 +1,6 @@
 # Auto Tab Discard
 
-> **Fork note (`silidev/auto-tab-discard`):** This fork keeps the upstream extension intact and changes the discarded-window placeholder title from `(Discarded Window) <Title>` to `💤 <Title>` (`v3/worker/plugins/blank/blank.js`), so Windows taskbar buttons remain identifiable instead of truncating to `(Discarded Window...`. Load `v3/` as an unpacked extension in `edge://extensions` (with Developer Mode enabled).
+> **Fork note (`silidev/auto-tab-discard`):** This fork keeps the upstream extension intact and changes the discarded-window placeholder title from `(Discarded Window) <Title>` to `[z] <Title>` (`v3/worker/plugins/blank/blank.js`), so Windows taskbar buttons remain identifiable instead of truncating to `(Discarded Window...`. Load `v3/` as an unpacked extension in `edge://extensions` (with Developer Mode enabled).
 
 A browser extension which uses the native tab discarding method (`chrome.tabs.discard`) to automatically reduce memory usage of inactive tabs. This extension is more efficient and should be less buggy compared to the alternatives extensions that use DOM replacement method.
 

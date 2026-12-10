@@ -101,9 +101,9 @@ test('tab API failure does not close the placeholder or produce an unhandled rej
   assert.equal(f.warnings.length, 1);
 });
 
-test('sets discarded window title with sleep emoji prefix before tab title', () => {
+test('sets discarded window title with [z] prefix before tab title', () => {
   const f = fixture({search: '?title=Inbox%20-%20Mail'});
-  assert.equal(f.title, '💤 Inbox - Mail');
+  assert.equal(f.title, '[z] Inbox - Mail');
 });
 
 test('falls back to localized blank_header when title query param is missing or blank', () => {
