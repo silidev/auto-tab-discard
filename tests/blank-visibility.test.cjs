@@ -14,13 +14,20 @@ function fixture({hidden = false, active = true, tabExists = true, getCurrentErr
   let currentActive = active;
   let currentHidden = hidden;
 
+  const appendedLinks = [];
   const document = {
     get hidden() {return currentHidden;},
     title: '',
     querySelectorAll: () => [],
     addEventListener(name, listener) {listeners.set(name, listener);},
-    head: {appendChild() {}},
-    createElement: () => ({setAttribute() {}})
+    head: {appendChild(el) {appendedLinks.push(el);}},
+    createElement: () => {
+      const attrs = {};
+      return {
+        attrs,
+        setAttribute(k, v) {attrs[k] = v;}
+      };
+    }
   };
   const chrome = {
     i18n: {getMessage: name => name},
@@ -37,6 +44,7 @@ function fixture({hidden = false, active = true, tabExists = true, getCurrentErr
   return {
     get closeCount() {return closeCount;},
     get title() {return document.title;},
+    appendedLinks,
     warnings,
     setHidden(value) {currentHidden = value;},
     setActive(value) {currentActive = value;},
@@ -109,4 +117,15 @@ test('sets discarded window title with [z] prefix before tab title', () => {
 test('falls back to localized blank_header when title query param is missing or blank', () => {
   assert.equal(fixture({search: ''}).title, 'blank_header');
   assert.equal(fixture({search: '?title=%20%20'}).title, 'blank_header');
+});
+
+test('sets red ZZ SVG sleep favicon regardless of original favicon param', () => {
+  const f = fixture({search: '?title=Test&favicon=https://example.com/favicon.ico'});
+  assert.equal(f.appendedLinks.length, 1);
+  assert.equal(f.appendedLinks[0].attrs.rel, 'icon');
+  assert.equal(f.appendedLinks[0].attrs.type, 'image/svg+xml');
+  const svg = decodeURIComponent(f.appendedLinks[0].attrs.href);
+  assert.ok(svg.startsWith('data:image/svg+xml,'));
+  assert.ok(svg.includes('#dc2626'));
+  assert.ok(svg.includes('>Z<'));
 });
