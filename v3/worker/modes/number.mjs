@@ -43,9 +43,9 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
   log('number.check is called', reason);
   const prefs = await storage({
     'mode': 'time-based',
-    'number': 6,
+    'number': 0,
     'max.single.discard': 50, // max number of tabs to discard
-    'period': 10 * 60, // in seconds
+    'period': 6 * 60, // in seconds
     'audio': true, // audio = true => do not discard if audio is playing
     'paused': false, // paused = true => do not discard if there is a paused media player
     'pinned': false, // pinned = true => do not discard if tab is pinned
@@ -365,7 +365,7 @@ chrome.idle.onStateChanged.addListener(state => {
 {
   const check = () => storage({
     'mode': 'time-based',
-    'period': 10 * 60, // in seconds
+    'period': 6 * 60, // in seconds
     'tmp_disable': 0
   }).then(ps => {
     if (

@@ -67,8 +67,8 @@ const storage = prefs => new Promise(resolve => {
   });
 });
 const restore = () => storage({
-  'period': 10 * 60, // in seconds
-  'number': 6, // number of tabs before triggering discard
+  'period': 6 * 60, // in seconds
+  'number': 0, // number of tabs before triggering discard
   'max.single.discard': 50, // max number of tabs to discard
   'trash.period': 24, // in hours
   'trash.unloaded': false,

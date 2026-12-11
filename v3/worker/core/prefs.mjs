@@ -2,8 +2,8 @@ const prefs = {
   'favicon': false,
   'prepends': '💤',
   'discard-protected-on-close': false,
-  'number': 6,
-  'period': 10 * 60, // in seconds
+  'number': 0,
+  'period': 6 * 60, // in seconds
   'click': 'click.popup',
   'go-hidden': false,
   'page.context': false,
