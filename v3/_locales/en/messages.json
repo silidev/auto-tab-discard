@@ -80,6 +80,9 @@
   "options_pinned": {
     "message": "Do not discard a tab when it is pinned"
   },
+  "options_discard_active": {
+    "message": "Discard active tabs after inactivity as well"
+  },
   "options_split_view": {
     "message": "Do not discard a tab if it is in a split view and either tab of the split is focused"
   },

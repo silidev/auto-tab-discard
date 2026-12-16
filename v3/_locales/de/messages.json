@@ -95,6 +95,10 @@
         "message": "Tab nicht deaktivieren, wenn dieser angeheftet ist",
         "description": ""
     },
+    "options_discard_active": {
+        "message": "Aktive Tabs nach Inaktivität ebenfalls verwerfen",
+        "description": ""
+    },
     "options_split_view": {
         "message": "Tab nicht deaktivieren, wenn er sich in einer geteilten Ansicht befindet und einer der geteilten Tabs fokussiert ist",
         "description": ""

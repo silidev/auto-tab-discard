@@ -5,6 +5,41 @@ import {overlay} from './favicon.mjs';
 // this list keeps ids of the tabs that are in progress of being discarded
 const inprogress = new Set();
 
+const deactivateTab = async (tab, prefs) => {
+  const tabs = await chrome.tabs.query({windowId: tab.windowId});
+  const otab = tabs
+    .filter(t => t.id !== tab.id && t.discarded === false && t.highlighted === false &&
+      t.status !== 'unloaded' && inprogress.has(t.id) === false)
+    .sort((a, b) => Math.abs(a.index - tab.index) - Math.abs(b.index - tab.index))
+    .shift();
+
+  if (otab) {
+    await chrome.tabs.update(otab.id, {active: true});
+    return true;
+  }
+  if (prefs['./plugins/blank/core.js'] && tab.url?.startsWith('http')) {
+    const win = await chrome.windows.get(tab.windowId);
+    if (win?.type !== 'normal') {
+      log('cannot discard active tab in non-normal window', tab);
+      return false;
+    }
+    const args = new URLSearchParams();
+    args.set('title', tab.title || '');
+    args.set('favicon', tab.favIconUrl || '');
+    const created = await chrome.tabs.create({
+      openerTabId: tab.id,
+      windowId: tab.windowId,
+      url: '/worker/plugins/blank/blank.html?' + args.toString(),
+      index: tab.index,
+      active: false
+    });
+    await chrome.tabs.update(created.id, {active: true});
+    return true;
+  }
+  log('tab is active and cannot be deactivated', tab);
+  return false;
+};
+
 const discard = tab => {
   if (inprogress.has(tab.id)) {
     return;
@@ -14,15 +49,11 @@ const discard = tab => {
   inprogress.add(tab.id);
   setTimeout(() => inprogress.delete(tab.id), 2000);
 
-  if (tab.active) {
-    log('tab is active', tab);
-    return;
-  }
   if (tab.discarded) {
     log('already discarded', tab);
     return;
   }
-  return storage(prefs).then(prefs => {
+  return storage(prefs).then(async prefs => {
     if (discard.count > prefs['simultaneous-jobs'] && discard.time + 5000 < Date.now()) {
       discard.count = 0;
     }
@@ -30,6 +61,25 @@ const discard = tab => {
       log('discarding queue for', tab.id, tab.url);
       discard.tabs.push(tab);
       return;
+    }
+    if (tab.active) {
+      if (!prefs['discard-active']) {
+        log('tab is active', tab);
+        inprogress.delete(tab.id);
+        return;
+      }
+      try {
+        const deactivated = await deactivateTab(tab, prefs);
+        if (!deactivated) {
+          inprogress.delete(tab.id);
+          return;
+        }
+      }
+      catch (e) {
+        log('failed to deactivate active tab', e);
+        inprogress.delete(tab.id);
+        return;
+      }
     }
 
     return new Promise(resolve => {

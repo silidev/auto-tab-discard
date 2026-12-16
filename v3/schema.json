@@ -126,6 +126,10 @@
       "title": "Discard pinned or grouped tabs instead of closing them",
       "type": "boolean"
     },
+    "discard-active": {
+      "title": "Discard active tabs after inactivity as well",
+      "type": "boolean"
+    },
     "whitelist": {
       "title": "List of domains or regular expression rules whose tabs are never discarded",
       "type": "array",

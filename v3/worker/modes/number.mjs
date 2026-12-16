@@ -60,7 +60,8 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
     'memory-value': 60,
     'idle': false,
     'idle-timeout': 5 * 60, // in seconds
-    'exclude-active': true,
+    'discard-active': true,
+    'exclude-active': false,
     'icon-update': false
   });
 
@@ -97,7 +98,7 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
     // autoDiscardable: true
   };
   // we may run "number.check" to update the icon of the active tab. The active tab is ignored anyway
-  if (prefs['exclude-active']) {
+  if (prefs['discard-active'] === false && prefs['exclude-active'] !== false) {
     options.active = false;
   }
   if (prefs.pinned) {
@@ -213,6 +214,10 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
       meta.forms = ms.some(o => o && o.forms);
       meta.audible = ms.some(o => o && o.audible);
       meta.paused = ms.some(o => o && o.paused);
+      meta.time = ms.reduce((time, o) => {
+        const value = o && o.time;
+        return Number.isFinite(value) && value > 0 ? Math.max(time, value) : time;
+      }, Number.isFinite(tb.lastAccessed) ? tb.lastAccessed : 0);
 
       if (prefs.audio && prefs.period > 0) {
         // Media may stop while the asynchronous metadata scan is in progress.
@@ -280,12 +285,25 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
         icon.reset(tb);
         continue;
       }
-      // in case the tab is not excluded by the initial query
-      if (tb.active) {
+      // in case the tab is not excluded by the initial query (or icon-update mode)
+      if (tb.active && (prefs['discard-active'] === false || ops['icon-update'] === true)) {
         log('discarding aborted', 'tab is active', tb.id, tb.url);
         exceptionCount += 1;
         icon.reset(tb);
         continue;
+      }
+      // never discard the active tab of the currently focused window while the user is active
+      if (tb.active && prefs.period > 0) {
+        const win = await chrome.windows.get(tb.windowId).catch(() => null);
+        if (win?.focused) {
+          const idleState = await chrome.idle.queryState(Math.max(15, prefs.period));
+          if (idleState === chrome.idle.IdleState.ACTIVE) {
+            log('discarding aborted', 'active tab in focused window while user is active', tb.id, tb.url);
+            exceptionCount += 1;
+            icon.reset(tb);
+            continue;
+          }
+        }
       }
       map.set(tb, meta);
       arr.push(tb);
@@ -321,7 +339,8 @@ number.check = async (filterTabsFrom, ops = {}, reason) => {
   log('number check', 'surplus', surplus);
   const tbds = arr
     .sort((a, b) => map.get(a).time - map.get(b).time)
-    .slice(0, Math.min(surplus, prefs['max.single.discard']));
+    .slice(0, Math.min(surplus, prefs['max.single.discard']))
+    .sort((a, b) => Number(a.active) - Number(b.active));
 
   log('number check', 'discarding', tbds.length);
   for (const tb of tbds) {
@@ -388,11 +407,11 @@ chrome.idle.onStateChanged.addListener(state => {
 }
 
 /* inject to existing tabs */
-starters.push(() => chrome.app && query({
+starters.push(() => query({
   url: '*://*/*',
   discarded: false
 }).then(tbs => {
-  const contentScripts = chrome.app.getDetails().content_scripts;
+  const contentScripts = chrome.runtime.getManifest().content_scripts || [];
   for (const tab of tbs) {
     for (const cs of contentScripts) {
       chrome.scripting.executeScript({

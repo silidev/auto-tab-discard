@@ -14,7 +14,9 @@ const prefs = {
   'simultaneous-jobs': 10,
   'idle-timeout': 5 * 60, // in seconds
   'pinned': false, // pinned = true => do not discard if tab is pinned
+  'discard-active': true, // discard-active = true => allow discarding active tabs after inactivity
   'split-view': true, // split-view = true => do not discard split tabs if either tab of the split is focused
+  './plugins/blank/core.js': true,
   'startup-unpinned': false,
   'startup-pinned': false,
   'startup-release-pinned': false,

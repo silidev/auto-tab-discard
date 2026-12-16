@@ -89,9 +89,29 @@ addEventListener('input', e => {
 }, true);
 
 /*  */
+if (document.visibilityState === 'visible' && !window.lastVisit) {
+  window.lastVisit = Date.now();
+}
 addEventListener('visibilitychange', () => {
   window.lastVisit = Date.now();
 });
+
+{
+  let lastActivity = 0;
+  const touch = e => {
+    if (e.isTrusted === false) {
+      return;
+    }
+    const now = Date.now();
+    if (now - lastActivity >= 5000) {
+      lastActivity = now;
+      window.lastVisit = now;
+    }
+  };
+  for (const type of ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart', 'mousemove']) {
+    addEventListener(type, touch, {capture: true, passive: true});
+  }
+}
 
 {
   /* Restart inactivity when previously audible media stops, including native PiP. */
