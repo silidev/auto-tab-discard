@@ -11,6 +11,20 @@ const starters = {
   }
 };
 
+const cleanupBlankTabs = async () => {
+  try {
+    const baseUrl = chrome.runtime.getURL('/worker/plugins/blank/blank.html');
+    const tabs = await chrome.tabs.query({url: baseUrl + '*'});
+    const ids = tabs.map(t => t.id).filter(id => typeof id === 'number');
+    if (ids.length) {
+      await chrome.tabs.remove(ids);
+    }
+  }
+  catch (e) {
+    console.warn('Auto Tab Discard: failed to clean up blank tabs on startup', e);
+  }
+};
+
 {
   // preference are only up-to-date on the first run. For all other needs call storage().then()
   const once = () => storage(prefs).then(ps => {
@@ -21,8 +35,11 @@ const starters = {
     starters.cache.length = 0;
   });
 
-  chrome.runtime.onStartup.addListener(once);
+  chrome.runtime.onStartup.addListener(() => {
+    once();
+    cleanupBlankTabs();
+  });
   chrome.runtime.onInstalled.addListener(once);
 }
 
-export {starters};
+export {starters, cleanupBlankTabs};
