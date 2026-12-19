@@ -1,7 +1,8 @@
 # Auto Tab Discard (Fork)
 - Project Code: `ATD`
 - Remotes: `origin` = `silidev/auto-tab-discard`, `upstream` = `rNeomy/auto-tab-discard`; active Edge target is `v3/`.
-- Reload URL in user's Edge: `edge://extensions/?id=cgkigoccdmpmbhnhobappdbebohakgpk` (always output this URL to the user in a standalone fenced code block ` ```text ` so it has a copy button).
+- Build & deploy: `AFTER` any edit -> run `pwsh -NoProfile -File build.ps1` (runs unit tests and mirrors `v3/` to `%LOCALAPPDATA%\edge-extensions\auto-tab-discard` so Edge never drops the unpacked extension when an external/encrypted repo drive is unmounted).
+- Reload URL in Edge (from `%LOCALAPPDATA%\edge-extensions\auto-tab-discard`): `edge://extensions/?id=eedpgemgagiedcpmbeadjeinloikephb` (always output this URL to the user in a standalone fenced code block ` ```text ` so it has a copy button).
 - Windows 10 taskbar quirks: `Segoe UI` lacks non-BMP glyphs (e.g. `💤` `U+1F4A4` renders as two broken boxes) — use ASCII (`[z] `) in window titles; Windows taskbar always shows the Edge icon, so custom tab favicons only appear inside Edge's tab bar.
 - User's fork customizations:
   - `v3/worker/plugins/blank/blank.js`: title `[z] <title>` (fallback `blank_header`) + red `#dc2626` `ZZ` SVG data-URI favicon.
