@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "version": "0.7.7",
-  "name": "Auto Tab Discard",
+  "name": "Auto Tab Discard Fork",
   "description": "__MSG_app_description__",
   "default_locale": "en",
   "icons": {
