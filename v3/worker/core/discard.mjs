@@ -7,6 +7,26 @@ import {getFixedTitle} from './fixed-titles.mjs';
 const inprogress = new Set();
 
 const deactivateTab = async (tab, prefs) => {
+  if (prefs['./plugins/blank/core.js'] && tab.url?.startsWith('http')) {
+    const win = await chrome.windows.get(tab.windowId);
+    if (win?.type === 'normal') {
+      const args = new URLSearchParams();
+      args.set('title', tab.title || '');
+      args.set('favicon', tab.favIconUrl || '');
+      args.set('url', tab.url || '');
+      const created = await chrome.tabs.create({
+        openerTabId: tab.id,
+        windowId: tab.windowId,
+        url: '/worker/plugins/blank/blank.html?' + args.toString(),
+        index: tab.index,
+        active: false
+      });
+      await chrome.tabs.update(created.id, {active: true});
+      return true;
+    }
+    log('cannot create blank placeholder in non-normal window', tab);
+  }
+
   const tabs = await chrome.tabs.query({windowId: tab.windowId});
   const otab = tabs
     .filter(t => t.id !== tab.id && t.discarded === false && t.highlighted === false &&
@@ -16,26 +36,6 @@ const deactivateTab = async (tab, prefs) => {
 
   if (otab) {
     await chrome.tabs.update(otab.id, {active: true});
-    return true;
-  }
-  if (prefs['./plugins/blank/core.js'] && tab.url?.startsWith('http')) {
-    const win = await chrome.windows.get(tab.windowId);
-    if (win?.type !== 'normal') {
-      log('cannot discard active tab in non-normal window', tab);
-      return false;
-    }
-    const args = new URLSearchParams();
-    args.set('title', tab.title || '');
-    args.set('favicon', tab.favIconUrl || '');
-    args.set('url', tab.url || '');
-    const created = await chrome.tabs.create({
-      openerTabId: tab.id,
-      windowId: tab.windowId,
-      url: '/worker/plugins/blank/blank.html?' + args.toString(),
-      index: tab.index,
-      active: false
-    });
-    await chrome.tabs.update(created.id, {active: true});
     return true;
   }
   log('tab is active and cannot be deactivated', tab);

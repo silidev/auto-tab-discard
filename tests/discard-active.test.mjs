@@ -72,15 +72,39 @@ test('discard.mjs skips active tab when discard-active is false', async () => {
   assert.equal(calls.discarded.length, 0);
 });
 
-test('discard.mjs activates another loaded tab before discarding active tab', async () => {
+test('discard.mjs creates blank placeholder even when another loaded tab exists', async () => {
   const calls = setupChromeMock({
-    storageValues: {'discard-active': true, prepends: '', favicon: false},
+    storageValues: {'discard-active': true, './plugins/blank/core.js': true, prepends: '', favicon: false},
+    windowTabs: [
+      {id: 1, windowId: 10, index: 0, active: true, discarded: false, highlighted: false, status: 'complete'},
+      {id: 2, windowId: 10, index: 1, active: false, discarded: false, highlighted: false, status: 'complete'}
+    ],
+    windowType: 'normal'
+  });
+  const {discard} = await import(`../v3/worker/core/discard.mjs?case=2&t=${Date.now()}`);
+  await discard({
+    id: 1, windowId: 10, index: 0, active: true, discarded: false,
+    title: 'Docs', favIconUrl: '', url: 'https://example.com'
+  });
+  assert.equal(calls.created.length, 1);
+  assert.equal(calls.created[0].active, false);
+  assert.equal(calls.created[0].url.startsWith('/worker/plugins/blank/blank.html?'), true);
+  assert.equal(calls.updated.length, 1);
+  assert.equal(calls.updated[0].id, 999);
+  assert.equal(calls.updated[0].props.active, true);
+  assert.equal(calls.discarded.length, 1);
+  assert.equal(calls.discarded[0], 1);
+});
+
+test('discard.mjs falls back to another loaded tab when blank plugin is disabled', async () => {
+  const calls = setupChromeMock({
+    storageValues: {'discard-active': true, './plugins/blank/core.js': false, prepends: '', favicon: false},
     windowTabs: [
       {id: 1, windowId: 10, index: 0, active: true, discarded: false, highlighted: false, status: 'complete'},
       {id: 2, windowId: 10, index: 1, active: false, discarded: false, highlighted: false, status: 'complete'}
     ]
   });
-  const {discard} = await import(`../v3/worker/core/discard.mjs?case=2&t=${Date.now()}`);
+  const {discard} = await import(`../v3/worker/core/discard.mjs?case=2b&t=${Date.now()}`);
   await discard({id: 1, windowId: 10, index: 0, active: true, discarded: false, url: 'https://example.com'});
   assert.equal(calls.updated.length, 1);
   assert.equal(calls.updated[0].id, 2);
