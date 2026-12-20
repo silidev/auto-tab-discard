@@ -54,7 +54,8 @@ function runContentScript({hostname, initialTitle = '', hasHead = true} = {}) {
   vm.runInNewContext(contentScript, {
     location: {hostname},
     document,
-    MutationObserver
+    MutationObserver,
+    Document: class Document {}
   }, {filename: 'fixed-title.js'});
 
   return {
@@ -73,6 +74,37 @@ function runContentScript({hostname, initialTitle = '', hasHead = true} = {}) {
     get hasTitleObserver() {return titleCallbacks.length > 0;}
   };
 }
+
+test('fixed-title intercepts Document.prototype.title setter synchronously in MAIN world', () => {
+  let rawTitle = 'Alle Nachrichten - user@example.com - Gmail';
+  class FakeDocument {}
+  Object.defineProperty(FakeDocument.prototype, 'title', {
+    configurable: true,
+    enumerable: true,
+    get() {return rawTitle;},
+    set(v) {rawTitle = v;}
+  });
+  const doc = new FakeDocument();
+  doc.head = {};
+  doc.documentElement = {};
+  doc.querySelector = () => null;
+  doc.addEventListener = () => {};
+  const ctx = {
+    location: {hostname: 'mail.google.com'},
+    document: doc,
+    Document: FakeDocument,
+    MutationObserver: class {observe() {} disconnect() {}}
+  };
+
+  vm.runInNewContext(contentScript, ctx, {filename: 'fixed-title.js'});
+  assert.equal(doc.title, 'Posteingang');
+
+  doc.title = 'Re: Something else - Gmail';
+  assert.equal(doc.title, 'Posteingang');
+
+  doc.title = '[z] Posteingang';
+  assert.equal(doc.title, '[z] Posteingang');
+});
 
 test('getFixedTitle maps Gmail, WhatsApp, and Gemini URLs to standard names', () => {
   assert.equal(getFixedTitle('https://mail.google.com/mail/u/0/#inbox'), 'Posteingang');

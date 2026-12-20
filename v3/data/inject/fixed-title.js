@@ -1,4 +1,8 @@
 (() => {
+  if (globalThis.__atdFixedTitleActive) {
+    return;
+  }
+
   const FIXED_TITLES = Object.freeze({
     'mail.google.com': 'Posteingang',
     'web.whatsapp.com': 'WhatsApp',
@@ -10,19 +14,47 @@
   if (!target) {
     return;
   }
+  globalThis.__atdFixedTitleActive = true;
+
+  const isSleepTitle = title => SLEEP_PREFIXES.some(prefix => title.startsWith(prefix));
+  const titleDescriptor = typeof Document === 'function'
+    ? Object.getOwnPropertyDescriptor(Document.prototype, 'title')
+    : null;
+
+  const getRawTitle = () => (titleDescriptor?.get ? titleDescriptor.get.call(document) : document.title) || '';
+  const setRawTitle = value => {
+    if (titleDescriptor?.set) {
+      titleDescriptor.set.call(document, value);
+    }
+    else {
+      document.title = value;
+    }
+  };
+
+  if (titleDescriptor?.configurable && titleDescriptor.set) {
+    Object.defineProperty(Document.prototype, 'title', {
+      configurable: true,
+      enumerable: titleDescriptor.enumerable ?? true,
+      get() {
+        return getRawTitle();
+      },
+      set(value) {
+        const next = String(value ?? '');
+        setRawTitle(isSleepTitle(next) ? next : target);
+      }
+    });
+  }
 
   let titleObserver = null;
   let observedTitleEl = null;
   let headObserver = null;
 
-  const isSleepTitle = title => SLEEP_PREFIXES.some(prefix => title.startsWith(prefix));
-
   const apply = () => {
-    const current = document.title || '';
+    const current = getRawTitle();
     if (current === target || isSleepTitle(current)) {
       return;
     }
-    document.title = target;
+    setRawTitle(target);
   };
 
   const watchTitleElement = () => {
