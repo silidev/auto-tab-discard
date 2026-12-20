@@ -39,7 +39,7 @@ function fixture({hidden = false, active = true, tabExists = true, getCurrentErr
   };
   const window = {close() {closeCount++;}};
   vm.runInNewContext(source, {document, chrome, window,
-    location: {search}, URLSearchParams, console: {warn: (...args) => warnings.push(args)}},
+    location: {search}, URL, URLSearchParams, console: {warn: (...args) => warnings.push(args)}},
   {filename: 'blank.js'});
   return {
     get closeCount() {return closeCount;},
@@ -112,6 +112,21 @@ test('tab API failure does not close the placeholder or produce an unhandled rej
 test('sets discarded window title with [z] prefix before tab title', () => {
   const f = fixture({search: '?title=Inbox%20-%20Mail'});
   assert.equal(f.title, '[z] Inbox - Mail');
+});
+
+test('overrides discarded title with fixed name for Gmail, WhatsApp, and Gemini URLs', () => {
+  assert.equal(
+    fixture({search: '?title=Re%3A%20Secret%20-%20Gmail&url=https%3A%2F%2Fmail.google.com%2Fmail%2Fu%2F0%2F'}).title,
+    '[z] Posteingang'
+  );
+  assert.equal(
+    fixture({search: '?title=(4)%20WhatsApp&url=https%3A%2F%2Fweb.whatsapp.com%2F'}).title,
+    '[z] WhatsApp'
+  );
+  assert.equal(
+    fixture({search: '?title=Some%20Chat%20-%20Google%20Gemini&url=https%3A%2F%2Fgemini.google.com%2Fapp%2F123'}).title,
+    '[z] Google Gemini'
+  );
 });
 
 test('falls back to localized blank_header when title query param is missing or blank', () => {

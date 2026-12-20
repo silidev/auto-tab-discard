@@ -1,6 +1,7 @@
 import {prefs, storage} from './prefs.mjs';
 import {log} from './utils.mjs';
 import {overlay} from './favicon.mjs';
+import {getFixedTitle} from './fixed-titles.mjs';
 
 // this list keeps ids of the tabs that are in progress of being discarded
 const inprogress = new Set();
@@ -26,6 +27,7 @@ const deactivateTab = async (tab, prefs) => {
     const args = new URLSearchParams();
     args.set('title', tab.title || '');
     args.set('favicon', tab.favIconUrl || '');
+    args.set('url', tab.url || '');
     const created = await chrome.tabs.create({
       openerTabId: tab.id,
       windowId: tab.windowId,
@@ -109,14 +111,14 @@ const discard = tab => {
           target: {
             tabId: tab.id
           },
-          func: (symbol, t) => {
+          func: (symbol, t, fixed) => {
             window.stop();
-            const title = document.title || t || location.href || '';
+            const title = fixed || document.title || t || location.href || '';
             if (title.startsWith(symbol) === false) {
               document.title = symbol + ' ' + title;
             }
           },
-          args: [prefs.prepends, tab.title]
+          args: [prefs.prepends, tab.title, getFixedTitle(tab.url)]
         })
       ]).catch(e => log('title change failed', e.message)) : Promise.resolve();
 

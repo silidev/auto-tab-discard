@@ -3,8 +3,26 @@
   e[e.dataset.i18nValue || 'textContent'] = chrome.i18n.getMessage(e.dataset.i18n);
 });
 
+const FIXED_TITLES = Object.freeze({
+  'mail.google.com': 'Posteingang',
+  'web.whatsapp.com': 'WhatsApp',
+  'gemini.google.com': 'Google Gemini'
+});
+function getFixedTitle(rawUrl) {
+  if (!rawUrl) {
+    return '';
+  }
+  try {
+    return FIXED_TITLES[new URL(rawUrl).hostname] || '';
+  }
+  catch {
+    return '';
+  }
+}
+
 const args = new URLSearchParams(location.search);
-const tabTitle = (args.get('title') || '').trim();
+const fixedTitle = getFixedTitle(args.get('url'));
+const tabTitle = fixedTitle || (args.get('title') || '').trim();
 document.title = tabTitle ? `[z] ${tabTitle}` : chrome.i18n.getMessage('blank_header');
 
 const SLEEP_FAVICON_SVG =

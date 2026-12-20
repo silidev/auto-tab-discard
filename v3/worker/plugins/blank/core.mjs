@@ -26,6 +26,7 @@ function enable() {
         const args = new URLSearchParams();
         args.set('title', tb.title);
         args.set('favicon', tb.favIconUrl);
+        args.set('url', tb.url || '');
 
         return chrome.tabs.create({
           openerTabId: tb.id,
@@ -46,6 +47,7 @@ function enable() {
           const args = new URLSearchParams();
           args.set('title', tab.title);
           args.set('favicon', tab.favIconUrl);
+          args.set('url', tab.url || '');
 
           return chrome.tabs.create({
             openerTabId: tab.id,

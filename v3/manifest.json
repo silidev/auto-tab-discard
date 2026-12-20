@@ -43,6 +43,17 @@
     ],
     "run_at": "document_start",
     "all_frames": true
+  }, {
+    "matches": [
+      "*://mail.google.com/*",
+      "*://web.whatsapp.com/*",
+      "*://gemini.google.com/*"
+    ],
+    "js": [
+      "/data/inject/fixed-title.js"
+    ],
+    "run_at": "document_start",
+    "all_frames": false
   }],
   "action": {
     "default_popup": "/data/popup/index.html"
