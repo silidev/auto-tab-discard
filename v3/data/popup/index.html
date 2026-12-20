@@ -9,38 +9,6 @@
   <header>Auto Tab Discard</header>
   <ul>
     <li class="popup-item" data-cmd="discard-tab" data-i18n="popup_discard_tab" data-pref="popup.discard-tab"></li>
-    <li class="group popup-item" data-pref="popup.discard-tree">
-      <span data-cmd="discard-tree" data-i18n="popup_discard_tree" data-i18n-title="popup_shift_hint"></span>
-      <span data-cmd="release-tree" data-i18n="popup_release_close_hint" data-i18n-value="title">
-        <svg viewBox="0 0 100 100">
-          <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
-        </svg>
-      </span>
-    </li>
-    <li class="group popup-item" data-pref="popup.discard-window">
-      <span data-i18n="popup_discard_window" data-i18n-title="popup_shift_hint" data-cmd="discard-window"></span>
-      <span data-cmd="release-window" data-i18n="popup_release_close_hint" data-i18n-value="title">
-        <svg viewBox="0 0 100 100">
-          <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
-        </svg>
-      </span>
-    </li>
-    <li class="group popup-item" data-pref="popup.discard-rights">
-      <span data-cmd="discard-rights" data-i18n="popup_discard_rights" data-i18n-title="popup_shift_hint"></span>
-      <span data-cmd="release-rights" data-i18n="popup_release_close_hint" data-i18n-value="title">
-        <svg viewBox="0 0 100 100">
-          <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
-        </svg>
-      </span>
-    </li>
-    <li class="group popup-item" data-pref="popup.discard-lefts">
-      <span data-cmd="discard-lefts" data-i18n="popup_discard_lefts" data-i18n-title="popup_shift_hint"></span>
-      <span data-cmd="release-lefts" data-i18n="popup_release_close_hint" data-i18n-value="title">
-        <svg viewBox="0 0 100 100">
-          <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
-        </svg>
-      </span>
-    </li>
     <li class="group popup-item" data-pref="popup.discard-other-windows">
       <span data-cmd="discard-other-windows" data-i18n="popup_discard_other_windows" data-i18n-title="popup_shift_hint"></span>
       <span data-cmd="release-other-windows" data-i18n="popup_release_close_hint" data-i18n-value="title">
@@ -49,31 +17,6 @@
         </svg>
       </span>
     </li>
-    <li class="group popup-item" data-pref="popup.discard-tabs">
-      <span data-cmd="discard-tabs" data-i18n="popup_discard_tabs" data-i18n-title="popup_shift_hint"></span>
-      <span data-cmd="release-tabs" data-i18n="popup_release_close_hint" data-i18n-value="title">
-        <svg viewBox="0 0 100 100">
-          <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
-        </svg>
-      </span>
-    </li>
-    <div class="nav">
-      <div data-cmd="move-previous" data-i18n="popup_move_previous_title" data-i18n-value="title">
-        <svg viewBox="0 0 24 24" width="16">
-          <polyline fill="none" points="15.5,21 6.5,12 15.5,3"/>
-        </svg>
-        <span data-i18n="popup_move_previous"></span>
-      </div>
-      <div data-cmd="close" data-i18n="popup_close_title" data-i18n-value="title">
-        <span data-i18n="popup_close"></span>
-      </div>
-      <div data-cmd="move-next" data-i18n="popup_move_next_title" data-i18n-value="title">
-          <span data-i18n="popup_move_next"></span>
-          <svg viewBox="0 0 24 24" width="16">
-            <polyline fill="none" points="8.5,3 17.5,12 8.5,21"/>
-          </svg>
-      </div>
-    </div>
   </ul>
   <div class="mlt">
     <span data-i18n="popup_whitelist_desc"></span>
@@ -91,10 +34,6 @@
     <input type="checkbox" id="allowed">
   </div>
   <div class="ald hbox">
-    <label for="force-discard" class="flex" data-i18n="popup_force_discard"></label>
-    <input type="checkbox" id="force-discard">
-  </div>
-  <div class="ald hbox">
     <label for="tmp_disable" class="flex" data-i18n="popup_tmp_disable"></label>
     <select id="tmp_disable">
       <option value="0" data-i18n="popup_tmp_0"></option>
@@ -105,6 +44,55 @@
       <option value="24" data-i18n="popup_tmp_24"></option>
     </select>
   </div>
+  <details class="more" id="more-menu">
+    <summary data-i18n="popup_more">More</summary>
+    <ul>
+      <li class="group popup-item" data-pref="popup.discard-tree">
+        <span data-cmd="discard-tree" data-i18n="popup_discard_tree" data-i18n-title="popup_shift_hint"></span>
+        <span data-cmd="release-tree" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 100 100">
+            <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
+          </svg>
+        </span>
+      </li>
+      <li class="group popup-item" data-pref="popup.discard-window">
+        <span data-i18n="popup_discard_window" data-i18n-title="popup_shift_hint" data-cmd="discard-window"></span>
+        <span data-cmd="release-window" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 100 100">
+            <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
+          </svg>
+        </span>
+      </li>
+      <li class="group popup-item" data-pref="popup.discard-rights">
+        <span data-cmd="discard-rights" data-i18n="popup_discard_rights" data-i18n-title="popup_shift_hint"></span>
+        <span data-cmd="release-rights" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 100 100">
+            <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
+          </svg>
+        </span>
+      </li>
+      <li class="group popup-item" data-pref="popup.discard-lefts">
+        <span data-cmd="discard-lefts" data-i18n="popup_discard_lefts" data-i18n-title="popup_shift_hint"></span>
+        <span data-cmd="release-lefts" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 100 100">
+            <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
+          </svg>
+        </span>
+      </li>
+      <li class="group popup-item" data-pref="popup.discard-tabs">
+        <span data-cmd="discard-tabs" data-i18n="popup_discard_tabs" data-i18n-title="popup_shift_hint"></span>
+        <span data-cmd="release-tabs" data-i18n="popup_release_close_hint" data-i18n-value="title">
+          <svg viewBox="0 0 100 100">
+            <polygon points="77.6,21.1 49.6,49.2 21.5,21.1 19.6,23 47.6,51.1 19.6,79.2 21.5,81.1 49.6,53 77.6,81.1 79.6,79.2   51.5,51.1 79.6,23 "/>
+          </svg>
+        </span>
+      </li>
+    </ul>
+    <div class="ald hbox">
+      <label for="force-discard" class="flex" data-i18n="popup_force_discard"></label>
+      <input type="checkbox" id="force-discard">
+    </div>
+  </details>
 
   <div class="button" data-cmd="open-options" data-i18n="popup_open_options"></div>
 

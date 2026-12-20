@@ -106,31 +106,6 @@ li span[data-cmd^="release"] svg {
 .flex {
   flex: 1;
 }
-.nav {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  white-space: nowrap;
-  padding: 10px 0;
-}
-.nav > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background-color: var(--button);
-  cursor: pointer;
-}
-.nav > div:hover {
-  background-color: var(--dark);
-}
-.nav > div * {
-  pointer-events: none;
-}
-.nav > div > span {
-  padding: 10px 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .mlt {
   display: grid;
   grid-template-columns: 1fr repeat(4, min-content);
@@ -150,53 +125,24 @@ li span[data-cmd^="release"] svg {
   margin: 10px;
 }
 
-[data-cmd=close] {
-  position: relative;
+details.more {
+  border-top: solid 1px var(--dark);
 }
-[data-cmd=close]::before,
-[data-cmd=close]::after {
-  content: '';
-  width: 1px;
-  height: 12px;
-  background-color: var(--dark);
-  position: absolute;
-  top: calc(50% - 6px);
+details.more > summary {
+  cursor: pointer;
+  padding: 8px 10px;
 }
-[data-cmd=close]::before {
-  left: 0;
+details.more > summary:hover {
+  background-color: var(--button);
 }
-[data-cmd=close]::after {
-  right: 0;
+details.more > ul {
+  margin: 0;
 }
-.nav:hover [data-cmd=close]::before,
-.nav:hover [data-cmd=close]::after {
-  display: none;
-}
+
 .disabled {
   opacity: 0.4;
   pointer-events: none;
 }
 .hidden {
   display: none !important;
-}
-
-[data-cmd=move-next] *,
-[data-cmd=move-previous] * {
-  pointer-events: none;
-}
-[data-cmd=move-next] svg {
-  margin-left: 5px;
-  stroke: var(--clr);
-}
-[data-cmd=move-previous] svg {
-  margin-right: 5px;
-  stroke: var(--clr);
-}
-[data-cmd=move-next]::after,
-[data-cmd=move-previous]::before {
-  content: '';
-  background-size: 12px 12px;
-  display: inline-block;
-  width: 16px;
-  height: 16px;
 }

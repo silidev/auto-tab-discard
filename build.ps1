@@ -10,7 +10,7 @@ $sourceDir = Join-Path $repoRoot 'v3'
 if (-not $SkipTests) {
     Push-Location $repoRoot
     try {
-        node --test tests/blank-visibility.test.cjs tests/discard-active.test.mjs tests/startup-blank-cleanup.test.mjs
+        node --test tests/blank-visibility.test.cjs tests/discard-active.test.mjs tests/startup-blank-cleanup.test.mjs tests/popup-layout.test.mjs
         if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
         }

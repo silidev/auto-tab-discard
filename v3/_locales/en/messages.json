@@ -428,6 +428,9 @@
   "popup_open_options": {
     "message": "Options"
   },
+  "popup_more": {
+    "message": "More"
+  },
   "popup_release": {
     "message": "Release discarding. To bypass cached content, use Shift + Click."
   },
