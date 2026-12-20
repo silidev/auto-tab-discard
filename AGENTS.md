@@ -2,10 +2,10 @@
 - Project Code: `ATD`
 - Remotes: `origin` = `silidev/auto-tab-discard`, `upstream` = `rNeomy/auto-tab-discard`; active Edge target is `v3/`.
 - Build & deploy: `AFTER` any edit -> run `pwsh -NoProfile -File build.ps1` (runs unit tests and mirrors `v3/` to `%LOCALAPPDATA%\edge-extensions\auto-tab-discard` so Edge never drops the unpacked extension when an external/encrypted repo drive is unmounted).
-- Reload URL in Edge (from `%LOCALAPPDATA%\edge-extensions\auto-tab-discard`): `edge://extensions/?id=eedpgemgagiedcpmbeadjeinloikephb` (always output this URL to the user in a standalone fenced code block ` ```text ` so it has a copy button).
+- Reload URL in Edge (from `%LOCALAPPDATA%\edge-extensions\auto-tab-discard`, `Profile 1`): `edge://extensions/?q=Auto%20Tab%20Discard` (list view with `Reload` button; `?id=eedpgemgagiedcpmbeadjeinloikephb` opens the Details page which has no Reload button at the top). Always output the URL in a standalone fenced code block ` ```text ` so it has a copy button.
 - Windows 10 taskbar quirks: `Segoe UI` lacks non-BMP glyphs (e.g. `💤` `U+1F4A4` renders as two broken boxes) — use ASCII (`[z] `) in window titles; Windows taskbar always shows the Edge icon, so custom tab favicons only appear inside Edge's tab bar.
 - User's fork customizations:
-  - `v3/manifest.json`: display `"name"` set to `"Auto Tab Discard Fork"`.
+  - `v3/manifest.json` + `v3/data/popup/index.html`: display `"name"` and popup `<header>` set to `"Auto Tab Discard Fork"`.
   - `v3/data/inject/fixed-title.js` (`world: "MAIN"`) + `v3/worker/core/fixed-titles.mjs` + `v3/worker/plugins/blank/blank.js` + `injectFixedTitleTabs` in `v3/worker/core/startup.mjs` (`onInstalled`): pin tab titles for `mail.google.com` (`Gmail`), `web.whatsapp.com` (`WhatsApp`), and `gemini.google.com` (`Google Gemini`) both while active (intercepting `Document.prototype.title` synchronously plus `MutationObserver` fallback on `<title>`/`<head>`) and when discarded (`[z] <fixed>`). Content script ignores `[z] ` / `💤 ` prefixes so discard markers are preserved.
   - `v3/worker/plugins/blank/blank.js`: title `[z] <title>` (fallback `blank_header`) + red `#dc2626` `ZZ` SVG data-URI favicon.
   - Defaults in `v3/worker/core/prefs.mjs`, `v3/worker/modes/number.mjs`, `v3/data/options/index.js`: `number: 0`, `period: 360` (6 min), `discard-active: true` (also discard inactive active tabs; `chrome.storage.local` overrides defaults if options were saved).

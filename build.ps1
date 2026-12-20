@@ -32,5 +32,5 @@ if ($rc -ge 8) {
 }
 
 Write-Output "Deployed auto-tab-discard (v3) to: $TargetDir"
-Write-Output 'Reload URL: edge://extensions/?id=eedpgemgagiedcpmbeadjeinloikephb'
+Write-Output 'Reload URL: edge://extensions/?q=Auto%20Tab%20Discard'
 exit 0
