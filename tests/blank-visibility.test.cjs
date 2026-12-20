@@ -117,7 +117,7 @@ test('sets discarded window title with [z] prefix before tab title', () => {
 test('overrides discarded title with fixed name for Gmail, WhatsApp, and Gemini URLs', () => {
   assert.equal(
     fixture({search: '?title=Re%3A%20Secret%20-%20Gmail&url=https%3A%2F%2Fmail.google.com%2Fmail%2Fu%2F0%2F'}).title,
-    '[z] Posteingang'
+    '[z] Gmail'
   );
   assert.equal(
     fixture({search: '?title=(4)%20WhatsApp&url=https%3A%2F%2Fweb.whatsapp.com%2F'}).title,

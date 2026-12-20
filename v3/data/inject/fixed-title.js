@@ -4,7 +4,7 @@
   }
 
   const FIXED_TITLES = Object.freeze({
-    'mail.google.com': 'Posteingang',
+    'mail.google.com': 'Gmail',
     'web.whatsapp.com': 'WhatsApp',
     'gemini.google.com': 'Google Gemini'
   });

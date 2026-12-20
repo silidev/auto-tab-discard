@@ -97,17 +97,17 @@ test('fixed-title intercepts Document.prototype.title setter synchronously in MA
   };
 
   vm.runInNewContext(contentScript, ctx, {filename: 'fixed-title.js'});
-  assert.equal(doc.title, 'Posteingang');
+  assert.equal(doc.title, 'Gmail');
 
   doc.title = 'Re: Something else - Gmail';
-  assert.equal(doc.title, 'Posteingang');
+  assert.equal(doc.title, 'Gmail');
 
-  doc.title = '[z] Posteingang';
-  assert.equal(doc.title, '[z] Posteingang');
+  doc.title = '[z] Gmail';
+  assert.equal(doc.title, '[z] Gmail');
 });
 
 test('getFixedTitle maps Gmail, WhatsApp, and Gemini URLs to standard names', () => {
-  assert.equal(getFixedTitle('https://mail.google.com/mail/u/0/#inbox'), 'Posteingang');
+  assert.equal(getFixedTitle('https://mail.google.com/mail/u/0/#inbox'), 'Gmail');
   assert.equal(getFixedTitle('https://web.whatsapp.com/'), 'WhatsApp');
   assert.equal(getFixedTitle('https://gemini.google.com/app/abc123'), 'Google Gemini');
 });
@@ -123,12 +123,12 @@ test('fixed-title content script enforces title immediately and after SPA update
     hostname: 'mail.google.com',
     initialTitle: 'Posteingang (5) - user@example.com - Gmail'
   });
-  assert.equal(f.title, 'Posteingang');
+  assert.equal(f.title, 'Gmail');
   assert.equal(f.hasTitleObserver, true);
 
   f.setRawTitle('Re: Something urgent - user@example.com - Gmail');
   f.triggerTitleMutation();
-  assert.equal(f.title, 'Posteingang');
+  assert.equal(f.title, 'Gmail');
 });
 
 test('fixed-title content script does not overwrite [z] or sleep emoji prefixes', () => {
